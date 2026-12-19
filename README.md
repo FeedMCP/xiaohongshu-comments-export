@@ -2,6 +2,9 @@
 
 **免登录小红书、免浏览器插件、免 Cookie / 滑块 / `xsec_token`，一行命令把小红书单篇或多篇笔记的一级评论与二级楼中楼回复一键导出到 Excel（`.xlsx`）和 CSV，并支持脱敏输出直接喂给 ChatGPT / Claude / DeepSeek 做用户痛点分析。**
 
+> **🌐 不想装 Python？[点这里直接用免登录免费网页版导出小红书评论（CSV / Excel / 一键给 AI）→](https://feedmcp.com/zh/tools/xiaohongshu-comment-export/?utm_source=github-xhs-comments)** · **[Free browser tool (EN / RedNote)](https://feedmcp.com/tools/xiaohongshu-comment-export/?utm_source=github-xhs-comments)**
+> 粘贴笔记链接即可免登录免费导出前 20 条评论（每网络每天 3 次，24h 缓存不计次）；需要全量评论、楼中楼回复或关键词批量搜爆文再用本 CLI 脚本。
+
 > 底层接入 [FeedMCP](https://feedmcp.com/zh/?utm_source=github-xhs-comments) 公开数据 API · [获取 API Key（邮箱注册送 $0.10 试用额度，无需绑卡）](https://feedmcp.com/zh/console/keys/?utm_source=github-xhs-comments) · [小红书 22 个接口文档](https://feedmcp.com/zh/apis/xiaohongshu/?utm_source=github-xhs-comments)
 
 ---
