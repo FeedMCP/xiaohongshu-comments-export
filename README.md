@@ -29,7 +29,7 @@
 git clone https://github.com/FeedMCP/xiaohongshu-comments-export.git
 cd xiaohongshu-comments-export
 
-# 2. 设置 API Key（邮箱注册即送 $0.10 免费额度，可跑 5 页评论）
+# 2. 设置 API Key（邮箱注册即送 $0.10 免费额度，可跑 3 页评论）
 export FEEDMCP_API_KEY="fmk_live_your_api_key"
 
 # 3. 先用 --dry-run 预估费用（不扣费）
@@ -68,12 +68,12 @@ python3 xhs_comments_export.py export \
 
 | 接口 | 用途 | 单价（USD） |
 |---|---|---|
-| `xiaohongshu.notes.comments.list` | 分页拉取一级评论（每页约 10–20 条） | $0.02 / 页 |
-| `xiaohongshu.notes.comments.replies.list` | 拉取单条评论的楼中楼二级回复（仅对 `reply_count > 0` 调用） | $0.02 / 页 |
-| `xiaohongshu.notes.get` | 拉取笔记标题、点赞/收藏/评论数（开启 `--with-note` 时） | $0.02 / 篇 |
+| `xiaohongshu.notes.comments.list` | 分页拉取一级评论（每页约 10–20 条） | $0.03 / 页 |
+| `xiaohongshu.notes.comments.replies.list` | 拉取单条评论的楼中楼二级回复（仅对 `reply_count > 0` 调用） | $0.03 / 页 |
+| `xiaohongshu.notes.get` | 拉取笔记标题、点赞/收藏/评论数（开启 `--with-note` 时） | $0.03 / 篇 |
 | `xiaohongshu.notes.search` | 按关键词搜索笔记（`search-export` 子命令） | $0.04 / 页 |
 
-- 邮箱注册送 **$0.10 试用额度**（无需绑卡），可直接免费拉取 **5 页评论（约 50–100 条）** 验证效果。
+- 邮箱注册送 **$0.10 试用额度**（无需绑卡），可直接免费拉取 **3 页评论（约 30–60 条）** 验证效果。
 - 失败、超时、笔记不存在或空列表均**不扣费**；按次充值最低 $10（支持支付宝、银行卡、Apple Pay、Google Pay），没有月费，余额永不过期。
 
 ---

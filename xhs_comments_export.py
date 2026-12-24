@@ -25,9 +25,9 @@ DEFAULT_BASE_URL = "https://api.feedmcp.com"
 VERSION = "0.1.0"
 PRICES = {
     "xiaohongshu.notes.search": 0.04,
-    "xiaohongshu.notes.get": 0.02,
-    "xiaohongshu.notes.comments.list": 0.02,
-    "xiaohongshu.notes.comments.replies.list": 0.02,
+    "xiaohongshu.notes.get": 0.03,
+    "xiaohongshu.notes.comments.list": 0.03,
+    "xiaohongshu.notes.comments.replies.list": 0.03,
 }
 
 _ILLEGAL_XML_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f]")
@@ -77,7 +77,7 @@ def target_query_param(target: dict[str, str | None]) -> dict[str, str]:
 
 
 def estimate_cost(calls: list[tuple[str, int]]) -> float:
-    return round(sum(PRICES.get(ep, 0.02) * count for ep, count in calls), 4)
+    return round(sum(PRICES.get(ep, 0.03) * count for ep, count in calls), 4)
 
 
 def _col_letter(idx: int) -> str:
@@ -334,7 +334,7 @@ def _collect_note_comments(
     # When only a short share link (e.g. xhslink.com) is given and replies are requested,
     # fetch note detail first so we have the 24-hex post_id required by replies.list.
     if (with_note or (with_replies and not note_id)) and not preset_note:
-        res = client.call("xiaohongshu.notes.get", target_query_param(target), max_price="0.02")
+        res = client.call("xiaohongshu.notes.get", target_query_param(target), max_price="0.04")
         item = (res.get("data") or {}).get("item") or {}
         if item:
             note_info = item
@@ -357,7 +357,7 @@ def _collect_note_comments(
         params: dict[str, Any] = {**query_target, "sort": sort}
         if cursor:
             params["cursor"] = cursor
-        res = client.call("xiaohongshu.notes.comments.list", params, max_price="0.02")
+        res = client.call("xiaohongshu.notes.comments.list", params, max_price="0.04")
         items = (res.get("data") or {}).get("items") or []
         if not items:
             break
@@ -396,7 +396,7 @@ def _collect_note_comments(
                     r_params: dict[str, Any] = {"id": cid, "post_id": note_id}
                     if r_cursor:
                         r_params["cursor"] = r_cursor
-                    r_res = client.call("xiaohongshu.notes.comments.replies.list", r_params, max_price="0.02")
+                    r_res = client.call("xiaohongshu.notes.comments.replies.list", r_params, max_price="0.04")
                     r_items = (r_res.get("data") or {}).get("items") or []
                     if not r_items:
                         break
@@ -522,7 +522,7 @@ def cmd_export(args: argparse.Namespace, client: FeedMCPHttpClient) -> int:
     base_cost = estimate_cost(calls)
     if args.dry_run:
         note_str = f" + 笔记详情 {n_notes} 次" if args.with_note else ""
-        reply_str = f"；开启 --with-replies 后，每条有回复的一级评论额外 $0.02/页（最多 {args.reply_pages} 页）" if args.with_replies else ""
+        reply_str = f"；开启 --with-replies 后，每条有回复的一级评论额外 $0.03/页（最多 {args.reply_pages} 页）" if args.with_replies else ""
         print(
             f"[DRY RUN] 计划导出 {n_notes} 篇笔记（每篇最多 {args.max_pages} 页一级评论{note_str}），"
             f"一级评论上限费用约 ${base_cost:.4f} USD{reply_str}（失败或空列表不扣费）。"
@@ -560,7 +560,7 @@ def cmd_search_export(args: argparse.Namespace, client: FeedMCPHttpClient) -> in
     ]
     base_cost = estimate_cost(calls)
     if args.dry_run:
-        reply_str = f"；开启 --with-replies 后按实际有回复评论数额外计费（$0.02/页）" if args.with_replies else ""
+        reply_str = f"；开启 --with-replies 后按实际有回复评论数额外计费（$0.03/页）" if args.with_replies else ""
         print(
             f"[DRY RUN] 计划搜索关键词 {args.keyword!r} 取前 {args.notes} 篇笔记，"
             f"每篇最多拉 {args.max_pages} 页评论，基础上限费用约 ${base_cost:.4f} USD{reply_str}。"
@@ -610,7 +610,7 @@ def cmd_search_export(args: argparse.Namespace, client: FeedMCPHttpClient) -> in
 
 def _add_common_comment_args(subparser: argparse.ArgumentParser) -> None:
     subparser.add_argument("--sort", default="likes", choices=["likes", "latest", "default"], help="评论排序（默认 likes 最多点赞）")
-    subparser.add_argument("--max-pages", type=int, default=5, help="每篇笔记最多翻页数（每页约 10-20 条，$0.02/页，默认 5）")
+    subparser.add_argument("--max-pages", type=int, default=5, help="每篇笔记最多翻页数（每页约 10-20 条，$0.03/页，默认 5）")
     subparser.add_argument("--max-comments", type=int, default=5000, help="单篇笔记导出评论条数上限（默认 5000）")
     subparser.add_argument("--with-replies", action="store_true", help="同时抓取楼中楼二级回复（自动跳过 0 回复评论）")
     subparser.add_argument("--reply-pages", type=int, default=1, help="每条一级评论最多抓取楼中楼页数（默认 1）")
